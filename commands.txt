@@ -1,0 +1,90 @@
+===================================================
+  Parth's Trading System — COMMANDS
+  Updated: May 2026
+===================================================
+
+── TELEGRAM ALERT BOT ─────────────────────────────
+
+  Auto-runs in background (starts on Mac login):
+    No command needed — already running!
+
+  Check if it's running:
+    launchctl list | grep parth
+
+  Stop the bot:
+    launchctl unload ~/Library/LaunchAgents/com.parth.trading.plist
+
+  Start the bot again:
+    launchctl load ~/Library/LaunchAgents/com.parth.trading.plist
+
+  Restart the bot:
+    launchctl unload ~/Library/LaunchAgents/com.parth.trading.plist
+    launchctl load ~/Library/LaunchAgents/com.parth.trading.plist
+
+── RUN MANUALLY ───────────────────────────────────
+
+  Full analysis + one Telegram alert:
+    python3 Market.py
+
+  Live mode — 30-min updates + NY open alert daily:
+    python3 Market.py --live
+
+  NY open alert only (fires once per day at 5:45 PM IST):
+    python3 Market.py --watch
+
+  Fire NY open alert right now (instant):
+    python3 Market.py --now
+
+── BACKTEST & TRADE LOG ───────────────────────────
+
+  Run full backtest (Gold + BTC):
+    python3 Backtest.py
+
+  View detailed trade log with scores:
+    python3 TradLog.py
+
+  View live market prices:
+    python3 data_feed.py
+
+── LOGS & FILES ───────────────────────────────────
+
+  View live bot log (what it's doing):
+    cat market_log.txt
+
+  View error log (if something broke):
+    cat market_error.txt
+
+── STRATEGY RULES (QUICK REFERENCE) ──────────────
+
+  GOLD (XAUUSD):
+    LONG  → Score ≥ 95 + Bullish Engulfing
+    SHORT → Score ≤ 25 + Bearish Engulfing
+    TP    → 1:3R  |  Trail at 1:2R → locks 1:1.5R
+    Session: London + NY only (12:30 PM – 10:30 PM IST)
+
+  BITCOIN (BTC/USD):
+    LONG  → Score ≥ 90 + Bullish Engulfing
+    SHORT → Score ≤ 40 + Bearish Engulfing
+    TP    → 1:5R  |  Trail at 1:3R → locks 1:2.5R
+    Session: 24/7 (no filter)
+
+  Both assets:
+    HTF Bias: Daily + 4H + 1H (2 of 3 must agree)
+    Chart confirm: EMA50 + Ichimoku Cloud + RSI
+    Score: 0–130 (higher = stronger setup)
+
+── FILES IN THIS FOLDER ───────────────────────────
+
+  Market.py             — live signal bot + Telegram alerts
+  Backtest.py           — backtest engine (historical testing)
+  TradLog.py            — detailed trade log with scores
+  MultiTF.py            — multi-timeframe strategy engine
+  data_feed.py          — live price fetcher (Gold + BTC)
+  mt5_bridge.py         — MT5 data bridge (for future use)
+  commands.txt          — this file
+  market_log.txt        — live bot output log
+  market_error.txt      — live bot error log
+  XAUUSD_analysis.png   — Gold chart (auto-updated)
+  BTC_USD_analysis.png  — Bitcoin chart (auto-updated)
+
+===================================================

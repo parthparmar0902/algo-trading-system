@@ -1,0 +1,30 @@
+# Private credentials — NEVER push these
+.env
+test_metaapi.py
+
+# Databases (contain live trade data)
+*.db
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs (auto-generated)
+market_log.txt
+market_error.txt
+news_log.txt
+news_error.txt
+
+# Charts (auto-generated)
+*.png
+
+# macOS system files
+.DS_Store
+
+# Claude Code settings
+.claude/
+
+# MT5 bridge EA (Windows-only compiled file)
+*.ex5
