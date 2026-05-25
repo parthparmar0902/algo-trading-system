@@ -17,8 +17,6 @@ market_error.txt
 news_log.txt
 news_error.txt
 
-# Charts (auto-generated)
-*.png
 
 # macOS system files
 .DS_Store
